@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <section id="auth" hidden>
+    <h2>Reader Tracker</h2>
+    <form id="auth-form">
+      <label>Username <input id="username" autocomplete="username" required></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+      <div class="row">
+        <button type="submit" class="primary" data-action="login">Log in</button>
+        <button type="submit" data-action="signup">Create account</button>
+      </div>
+      <p id="auth-status" class="status"></p>
+    </form>
+  </section>
+
+  <section id="main" hidden>
+    <header>
+      <span>Hi, <b id="me"></b></span>
+      <button id="logout" class="link">Log out</button>
+    </header>
+    <nav>
+      <button data-tab="page" class="active">This page</button>
+      <button data-tab="mine">My list</button>
+      <button data-tab="friends">Friends</button>
+    </nav>
+    <div id="tab-page" class="tab"></div>
+    <div id="tab-mine" class="tab" hidden></div>
+    <div id="tab-friends" class="tab" hidden></div>
+  </section>
+
+  <script src="sites.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

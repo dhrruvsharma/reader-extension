@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Reader Tracker",
+  "version": "0.1.0",
+  "description": "Track your manhwa / novel chapter progress across sites and share it with friends.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Reader Tracker"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["sites.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
